@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube 字幕生词静默收录",
+  "version": "1.0.0",
+  "description": "在 YouTube 观看英语视频时单击字幕单词静默收录（附带例句、时间戳与跳转链接），零 DOM 侵入，完美兼容沉浸式翻译等双语字幕插件。",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://www.youtube.com/*",
+    "*://m.youtube.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "YouTube 字幕生词本",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.youtube.com/*",
+        "*://m.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

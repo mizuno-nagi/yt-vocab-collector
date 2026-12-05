@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube 字幕生词本</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="title-row">
+      <div class="brand">
+        <span class="brand-title">YouTube 字幕生词本</span>
+        <span id="wordCount" class="badge">0 词</span>
+      </div>
+      <label class="switch" title="开启或暂停单击收录">
+        <input type="checkbox" id="toggleEnabled" checked />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="controls-row">
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="搜索单词、例句或视频标题..."
+      />
+      <label class="alt-option" title="勾选后需按住 Alt 再单击单词，避免与其他插件点击冲突">
+        <input type="checkbox" id="toggleAlt" />
+        <span>Alt+点击</span>
+      </label>
+    </div>
+  </header>
+
+  <main id="vocabList" class="vocab-list"></main>
+
+  <footer class="footer">
+    <div class="export-group">
+      <button id="exportCsvBtn" class="btn btn-primary">导出 CSV</button>
+      <button id="exportJsonBtn" class="btn btn-secondary">导出 JSON</button>
+    </div>
+    <button id="clearAllBtn" class="btn btn-danger">清空</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
